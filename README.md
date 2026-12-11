@@ -2,12 +2,18 @@
 
 [打开速查 Wiki](https://victorhyper.github.io/jkhy-boss-wiki/)
 
-非官方。按首领、别名、物品或抗性查找可核实的掉落、奖励和弱点。支持手机、直接分享首领链接和下载 JSON。网页为单文件，可以下载 index.html 离线查看。
+非官方。按首领、难度、物品或抗性查找物理及元素数值。也可下载 `index.html` 离线使用。
 
-数据来自[应用宝官方安卓包](https://sj.qq.com/appdetail/com.tencent.dontstarve)的包内资源 1.30.1.393（APK 1.30.1.0）。每条记录的中文文案 ID 可用于回查。未确认的掉率、各难度实际倍率、线上热更新数据，均未填写；缺失不代表为 0，也不代表没有该物品或抗性。
+数据解自[应用宝官方安卓包](https://sj.qq.com/appdetail/com.tencent.dontstarve)，基础资源 **1.30.1.393**（APK 1.30.1.0），不包含后续热更新。核对来源可用下列配置表、Boss 实体键及记录 ID：
 
-- index.html：静态速查网页，内嵌整理数据，浏览器无需额外请求。
-- boss-data.json：同一版本的结构化整理记录及来源。
-- GitHub Pages：从 main 分支根目录发布。仓库不包含游戏 APK、原始资源或反汇编输出，也不附带任何私有项目资料。
+| 页面项目 | 数值来源 | 口径 |
+| --- | --- | --- |
+| 物理、火、冰、雷、植物、光、暗影、毒 | `dst_prefabs_data_change`、`animonsterfig_old` | `*defend × 100`。负值为易伤；0% 不排除战斗阶段的单独免疫。 |
+| 击杀奖励池 | `event_bossdrop` | 仅列主题 ID 0、998、999、9999 的已匹配记录。按 `ChanceLoot` 万分制换算单条概率；同物品多条不相加。 |
+| 速刷结算池 | `transcript_roledefault.FastClearLoot → loot` | `ChanceLoot` 按单条概率；`SetLoot` 是触发此池时固定给的数量。不是地面掉落。 |
+| 本体额外掉落 | `animonsterfig_old.ExtraLootdropper` | 原始权重，仅用于查证，不假设是概率。 |
+| 图鉴 | 包内中文文案 | 文案 ID 不是物品 ID。无数值时不填 0%。 |
 
-更新整理数据时，编辑 boss-data.json 后运行 python sync_data.py，再一起提交 JSON 和网页。
+普通世界本体掉率、加权多抽和线上覆盖尚未验证。仓库只放整理后的事实数据，不含安装包、原始资源或程序。
+
+更新 `boss-data.json` 后运行 `python sync_data.py`，一起提交 JSON 与 HTML。
