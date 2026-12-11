@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182620">
+<meta name="description" content="《饥困荒野》Boss 速查：按名字或物品查掉落、触发条件、抗性与弱点。基于可核实的安卓包文案，非官方。">
+<title>饥困荒野 Boss 速查</title>
+<style>
+:root{color-scheme:dark;--bg:#131c18;--surface:#192620;--raised:#22322a;--line:#34483d;--text:#f5f1e7;--sub:#c1cdbf;--muted:#a4b3a7;--mint:#b5e0bd;--amber:#f2cd8e;--blue:#c0d8ee;--focus:#ffe5a7;font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.62;font-size:1rem}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button{cursor:pointer}input,select{color:var(--text);min-width:0}a{color:var(--mint);text-underline-offset:.24em}a:hover{color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}button[hidden],section[hidden],div[hidden]{display:none!important}
+.mast{border-bottom:1px solid var(--line);background:#192620}.mast-inner{max-width:1240px;padding:15px 30px;margin:auto;display:flex;gap:16px;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--text);font-weight:750}.brand-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid #7fa886;border-radius:10px;color:var(--mint);font-family:serif;font-size:1.15rem;background:#2b4535}.build-tag{font-size:.8rem;color:var(--sub);padding:2px 8px;border:1px solid var(--line);border-radius:100px;white-space:nowrap}
+.hero{background:linear-gradient(118deg,#1f382b 0%,#1b2d24 55%,#20312d);border-bottom:1px solid #3c5548;position:relative;isolation:isolate}.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;background-image:radial-gradient(ellipse at 88% 62%,transparent 8%,#94aa83 8.3%,transparent 8.7%,transparent 15%,#94aa83 15.3%,transparent 15.7%,transparent 21%,#94aa83 21.3%,transparent 21.7%,transparent 28%,#94aa83 28.3%,transparent 28.7%,transparent 35%,#94aa83 35.3%,transparent 35.7%);mask-image:linear-gradient(90deg,transparent 40%,black 95%);pointer-events:none}.hero-inner{max-width:1240px;margin:auto;padding:34px 30px 28px}.eyebrow{color:var(--mint);font-size:.82rem;font-weight:750;letter-spacing:.14em;margin:0 0 5px}.hero h1{font:750 clamp(2rem,5vw,3.45rem)/1.16 system-ui,"PingFang SC",sans-serif;letter-spacing:.025em;margin:0 0 10px}.hero .lede{margin:0 0 16px;color:var(--sub)}.hero .facts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.88rem;color:var(--sub)}.hero .facts b{color:var(--amber);font-variant-numeric:tabular-nums}
+.workspace{max-width:1240px;display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start;gap:28px;margin:auto;padding:24px 30px 48px}.jump{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 13px;position:sticky;top:14px}.jump h2,.jump h3{margin:0}.jump h2{font-size:1rem;padding:0 6px 8px}.jump h3{font-size:.78rem;letter-spacing:.08em;color:var(--muted);padding:12px 8px 5px}.jump button{color:var(--sub);border:1px solid transparent;background:transparent;border-radius:8px;text-align:left;width:100%;min-height:37px;padding:4px 8px;display:flex;justify-content:space-between;gap:7px}.jump button:hover{background:var(--raised)}.jump [aria-pressed=true]{color:var(--text);background:#2c4535;border-color:#51705a;font-weight:720}.jump button small{font-size:.76rem;color:var(--muted);margin:auto 0}.jump .legend{border-top:1px solid var(--line);padding:10px 6px 0;color:var(--muted);font-size:.8rem;margin-top:12px}.jump-list{max-height:min(65vh,640px);overflow:auto}
+.search-label{display:block;font-weight:720;margin-bottom:6px}.search-line{display:flex;align-items:stretch;gap:9px}.search-wrap{position:relative;flex:1;min-width:0}.search-icon{position:absolute;top:13px;left:13px;color:var(--muted);width:20px;height:20px;pointer-events:none}.search-wrap input{display:block;width:100%;min-height:48px;border:1px solid #668276;border-radius:10px;background:#1d2c24;padding:9px 13px 9px 43px}.search-wrap input::placeholder{color:var(--muted)}.clear,.soft-button{color:var(--text);background:var(--raised);border:1px solid #546f60;border-radius:9px;padding:6px 12px;min-height:42px}.clear:hover,.soft-button:hover{background:#314b3c}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;margin:13px 0}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button,.chips button,.card-link{min-height:42px;color:var(--sub);padding:5px 12px;background:var(--surface);border:1px solid var(--line);border-radius:100px;white-space:nowrap}.tabs [aria-pressed=true],.chips button:hover,.card-link:hover{color:var(--text);border-color:#80a98a;background:#2a4234}.mode-select{display:none}.counts{font-variant-numeric:tabular-nums;font-size:.88rem;color:var(--muted);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}.chips span{color:var(--muted);align-self:center;font-size:.86rem;margin-right:5px}.chips button{font-size:.9rem;min-height:36px}.caveat{font-size:.9rem;color:#e1cfad;background:#2d2a21;border:1px solid #514938;border-radius:11px;padding:9px 12px;margin:0 0 17px}.caveat a{color:var(--amber)}
+.cards{display:grid;gap:13px}.card{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}.card-head{padding:15px 18px;display:flex;gap:12px;align-items:center;background:#22332a;border-bottom:1px solid var(--line)}.seal{display:grid;place-items:center;flex:none;background:#2f4938;border:1px solid #52745a;color:var(--mint);border-radius:12px;width:44px;height:44px;font-size:1.2rem;font-weight:750}.card-title{flex:1;min-width:0}.card-title h2{margin:0;line-height:1.2;font-size:1.28rem}.card-title p{margin:4px 0 0;color:var(--muted);font-size:.81rem}.card-link{min-height:35px;font-size:.78rem;padding:4px 9px;white-space:normal}
+.card-body{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;padding:16px 18px}.card-body.single{grid-template-columns:minmax(0,1fr)}.card-section h3{display:flex;align-items:center;gap:8px;color:var(--mint);margin:0 0 8px;font-size:1rem}.card-section h3 small{font-size:.76rem;color:var(--muted);font-weight:500}.card-section + .card-section{border-left:1px solid var(--line);padding-left:16px}.entries{list-style:none;margin:0;padding:0}.entry{padding:8px 0;border-top:1px solid #2f4337}.entry:first-child{border-top:0;padding-top:0}.entry-title{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-weight:730}.badge{border-radius:900px;padding:1px 7px;background:#314338;color:#cfe5d1;font-size:.77rem;font-weight:650}.badge.loot{color:var(--amber);background:#46392b}.badge.res{color:var(--blue);background:#2e414c}.entry p{margin:3px 0;color:var(--sub);font-size:.94rem}.entry details{color:var(--muted);margin:4px 0;font-size:.85rem;overflow-wrap:anywhere}.entry summary{cursor:pointer}.entry details p{font-size:.8rem;margin:4px 0}.unconfirmed{font-size:.94rem;color:var(--muted);margin:0}.empty{padding:24px 16px;border-radius:12px;border:1px dashed #65806c;text-align:center;color:var(--sub)}.feedback{color:var(--amber);font-size:.85rem;min-height:1.2em;margin:3px 0}.source-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:20px;padding:12px 16px;font-size:.9rem;color:var(--sub)}.source-panel summary{color:var(--text);font-weight:700;cursor:pointer}.source-panel p{margin:7px 0}.source-panel .links{display:flex;flex-wrap:wrap;gap:8px 14px}.skip{position:absolute;left:8px;top:-1000px}.skip:focus{left:8px;top:8px;z-index:5;padding:8px;background:black}
+@media(max-width:880px){.mast-inner,.hero-inner{padding-left:18px;padding-right:18px}.workspace{padding:18px 16px 32px;grid-template-columns:1fr;gap:0}.jump{display:none}.mode-select{display:block;border:1px solid #607b6b;background:var(--raised);padding:7px 32px 7px 10px;border-radius:9px;min-height:44px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23d5e3d1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 8px center;max-width:100%}.hero-inner{padding-top:25px;padding-bottom:20px}}
+@media(max-width:600px){.mast-inner{padding:11px 15px}.brand{gap:8px}.hero .lede{font-size:.93rem}.hero .facts{gap:3px 13px}.card-body{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}.card-body.single{grid-template-columns:1fr}.card-section + .card-section{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}.card-head{padding:12px 14px;gap:10px}.card-title h2{font-size:1.2rem}.seal{width:38px;height:38px}.counts{white-space:normal}.chips{margin-bottom:11px}.tabs button{padding-inline:10px}.mode-select{width:100%}.build-tag{font-size:.75rem}.search-wrap input{font-size:1rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#search">跳到搜索</a>
+<header class="mast"><div class="mast-inner"><a class="brand" href="./" aria-label="饥困荒野 Boss 速查首页"><span class="brand-icon" aria-hidden="true">荒</span>饥困荒野速查</a><span class="build-tag">非官方图鉴</span></div></header>
+<section class="hero"><div class="hero-inner"><p class="eyebrow">荒野图鉴 · BOSS 索引</p><h1>Boss 掉落与抗性</h1><p class="lede">按首领、物品或抗性找资料。看清触发条件再去刷。</p><div class="facts" id="coverage"></div></div></section>
+<div class="workspace">
+<aside class="jump" aria-label="首领索引"><h2>首领索引</h2><div class="jump-list" id="jump"></div><p class="legend">由包内文案核对。未列出，不等于没有。</p></aside>
+<main>
+<label class="search-label" for="search">搜索图鉴</label>
+<div class="search-line"><div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="例如：龙蝇、蜂王浆、植物元素" autocomplete="off" spellcheck="false"></div><button id="clear" class="clear" type="button" hidden>清空</button></div>
+<div class="toolbar"><div class="tabs" aria-label="结果类型"><button data-mode="all" type="button">全部</button><button data-mode="drops" type="button">掉落与奖励</button><button data-mode="res" type="button">抗性与弱点</button></div><span id="counts" class="counts" role="status"></span><select id="boss-select" class="mode-select" aria-label="按首领筛选"></select></div>
+<div class="chips" id="quick"><span>常查</span></div>
+<p class="caveat">基础资源 <strong>1.30.1.393</strong>。精确掉率、各难度抗性倍率未核实；不代表当前线上热更新。<a href="#source">查看来源与范围</a></p>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="cards" id="cards"></div>
+<div class="empty" id="empty" hidden><p>没找到匹配资料。可以换个名字，或清除筛选。</p><button type="button" class="soft-button" id="reset">显示全部</button></div>
+<noscript><p class="empty">速查功能需要 JavaScript，可改看本仓库的提取说明与原始整理表。</p></noscript>
+<details class="source-panel" id="source"><summary>来源、版本与未核实项目</summary><p>读取官方安卓包 1.30.1.0 的包内资源 1.30.1.393。记录只来自可读的图鉴、物品说明和关卡提示；文案编号是查证线索，不是物品 ID。</p><p>宝石、蓝图、开袋、随从及按条件返还均照原文案分类。免疫状态、某类伤害免疫、阶段护盾和攻击元素不能互相代替。</p><p>站点只发布整理结果，不提供游戏安装包、原始程序或资源文件。</p><div class="links"><a href="https://sj.qq.com/appdetail/com.tencent.dontstarve" target="_blank" rel="noopener noreferrer">应用宝官方条目</a><a href="https://www.taptap.cn/moment/880220150412869832?group_id=268439" target="_blank" rel="noopener noreferrer">官方热更新公告</a><a href="https://github.com/victorhyper/jkhy-boss-wiki" target="_blank" rel="noopener noreferrer">GitHub 源码</a><button class="soft-button" id="download" type="button">下载整理数据 JSON</button></div></details>
+</main>
+</div>
+<script type="application/json" id="wiki-data">{"version":{"platform":"Android","package":"com.tencent.dontstarve","apk_version":"1.30.1.0","bundled_resource_version":"1.30.1.393","checked_on":"2026-12-11","covers_live_patch":false},"sources":{"public_listing":"https://sj.qq.com/appdetail/com.tencent.dontstarve","live_update_notice":"https://www.taptap.cn/moment/880220150412869832?group_id=268439","localization_member":"assets/language/chinese.ab","localization_text_asset":"text_Chinese","numeric_string_ids_mean":"中文文案编号，不是掉落组或物品 ID","prefab_keys_asset":"Chinese / STRINGS.NAMES（只在名称明确匹配时填写）","member_hashes_sha256":{"chinese.ab":"8fbcb71f5d94e630d82b6db9a9e3636eceb4a505a9c0c93a27e25c9c2544e8bb","config.ab":"ea6e04873289e33ce62899172c3c7a1e54ed80310942f739d7c2e82b120b1685","lua.ab":"d860309f9993a078af787d04fe33b67cafb9967aa3cfe83ab7244357a459b3d2"}},"drops":[{"boss":"龙蝇","boss_prefab":"DRAGONFLY","item":"鳞片（龙鳞）","item_prefab":"DRAGON_SCALES","trigger":"击败龙蝇","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8120391,8150392]},{"boss":"龙蝇","boss_prefab":null,"item":"龙鳞火炉配方","item_prefab":null,"trigger":"击败龙蝇后获得配方；未确认蓝图实物","quantity":null,"probability":null,"rule":"配方解锁","source_string_ids":[745071]},{"boss":"龙蝇","boss_prefab":null,"item":"红宝石","item_prefab":"REDGEM","trigger":"击败龙蝇可获得；未确认每次必掉","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8121207]},{"boss":"龙蝇","boss_prefab":null,"item":"蓝宝石","item_prefab":"BLUEGEM","trigger":"击败龙蝇可获得；未确认每次必掉","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140351]},{"boss":"龙蝇","boss_prefab":null,"item":"绿宝石","item_prefab":"GREENGEM","trigger":"击败龙蝇可获得；未确认每次必掉","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140353]},{"boss":"龙蝇","boss_prefab":null,"item":"橙宝石","item_prefab":"ORANGEGEM","trigger":"击败龙蝇可获得；未确认每次必掉","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140354]},{"boss":"龙蝇","boss_prefab":null,"item":"黄宝石","item_prefab":"YELLOWGEM","trigger":"击败龙蝇可获得；未确认每次必掉","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140355]},{"boss":"独眼巨鹿","boss_prefab":"DEERCLOPS","item":"独眼巨鹿眼球","item_prefab":"DEERCLOPS_EYEBALL","trigger":"击败独眼巨鹿","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140394,8150394]},{"boss":"熊獾","boss_prefab":null,"item":"熊皮","item_prefab":"BEARGER_FUR","trigger":"击败熊獾；也可用毛丛合成","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140393]},{"boss":"熊獾","boss_prefab":null,"item":"毛丛（熊獾毛发）","item_prefab":null,"trigger":"行动时掉落，不要求击杀；可拾取后合成熊皮","quantity":null,"probability":null,"rule":"行动掉落","source_string_ids":[8140393,8140676]},{"boss":"驼鹿鹅","boss_prefab":null,"item":"驼鹿鹅羽毛","item_prefab":"GOOSE_FEATHER","trigger":"击败成体或幼崽","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140391]},{"boss":"驼鹿鹅","boss_prefab":null,"item":"鸟腿","item_prefab":null,"trigger":"物品说明列为击败驼鹿鹅的来源之一","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140147]},{"boss":"蚁狮","boss_prefab":"ANTLION","item":"沙漠石头","item_prefab":"TOWNPORTALTALISMAN","trigger":"击败；也可拿鸟蛋或玩具交换","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8121499,8141512]},{"boss":"蜘蛛女王","boss_prefab":"SPIDERQUEEN","item":"蜘蛛帽","item_prefab":"SPIDERHAT","trigger":"击败蜘蛛女王","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140217,8150217]},{"boss":"蜘蛛女王","boss_prefab":null,"item":"蜘蛛卵","item_prefab":"SPIDEREGGSACK","trigger":"击败蜘蛛女王或摧毁三级蜘蛛巢","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140592]},{"boss":"蜂后","boss_prefab":"BEEQUEEN","item":"蜂王浆","item_prefab":"ROYAL_JELLY","trigger":"击败蜂后","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140167,8150167]},{"boss":"蜂后","boss_prefab":null,"item":"蜂后帽","item_prefab":"HIVEHAT","trigger":"击败蜂后","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140212,8150212]},{"boss":"蜂后","boss_prefab":null,"item":"蜂巢","item_prefab":null,"trigger":"击败蜂后时有几率掉；也能从蜂巢建筑取得","quantity":null,"probability":null,"rule":"有几率；未给比例","source_string_ids":[8140372]},{"boss":"毒菌蟾蜍","boss_prefab":"TOADSTOOL","item":"蘑菇皮","item_prefab":"SHROOM_SKIN","trigger":"HP 降到未注明的阈值时掉 1 个；击败后再次掉落，击杀数量未知","quantity":1,"probability":null,"rule":"1 仅对应掉血触发","source_string_ids":[8140395]},{"boss":"悲惨的毒菌蟾蜍","boss_prefab":"TOADSTOOL_DARK","item":"蘑菇皮","item_prefab":"SHROOM_SKIN","trigger":"变体掉落比普通型多，数量未知。蘑菇受中毒金丝雀爆炸波及后再砍伐召出该变体","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140104,8140395]},{"boss":"毒菌蟾蜍","boss_prefab":null,"item":"绿色蘑菇帽蓝图","item_prefab":null,"trigger":"击败毒菌蟾蜍；另可从克劳斯赃物袋概率开出","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140228]},{"boss":"毒菌蟾蜍","boss_prefab":null,"item":"蓝色蘑菇帽蓝图","item_prefab":null,"trigger":"击败毒菌蟾蜍；另可从克劳斯赃物袋概率开出","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140229]},{"boss":"毒菌蟾蜍","boss_prefab":null,"item":"红色蘑菇帽蓝图","item_prefab":null,"trigger":"击败毒菌蟾蜍；另可从克劳斯赃物袋概率开出","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140230]},{"boss":"克劳斯","boss_prefab":"KLAUS","item":"麋鹿茸","item_prefab":"KLAUSSACKKEY","trigger":"彻底击败：第一次死亡后还会复活；用麋鹿茸开启赃物袋","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140101,8140403]},{"boss":"克劳斯","boss_prefab":null,"item":"赃物袋内：鳞片、蘑菇皮、彩色蘑菇帽蓝图（已确认示例）","item_prefab":null,"trigger":"开袋产出，不写成 Boss 本体掉落；完整池未核实","quantity":null,"probability":null,"rule":"独立开袋奖池；比例未给","source_string_ids":[8120391,8140395,8140228,8140229,8140230]},{"boss":"克劳斯","boss_prefab":null,"item":"红宝石、蓝宝石","item_prefab":null,"trigger":"击败克劳斯后，对应宝石鹿解除锁链并掉落各自的宝石；来源是随从","quantity":null,"probability":null,"rule":"随从掉落","source_string_ids":[8140102,8140103]},{"boss":"远古守护者","boss_prefab":"MINOTAUR","item":"守护者之角","item_prefab":"MINOTAURHORN","trigger":"击败远古守护者","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140390]},{"boss":"远古守护者","boss_prefab":null,"item":"远古钥匙","item_prefab":"ATRIUM_KEY","trigger":"击败远古守护者后获得，可激活中庭的门","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8121502]},{"boss":"远古织影者","boss_prefab":"STALKER_ATRIUM","item":"骨头头盔","item_prefab":"SKELETONHAT","trigger":"击败远古织影者","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8120995,4220049]},{"boss":"远古织影者","boss_prefab":null,"item":"骨头盔甲","item_prefab":"ARMORSKELETON","trigger":"击败远古织影者","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8120996,4220050]},{"boss":"远古织影者","boss_prefab":null,"item":"影子香炉","item_prefab":null,"trigger":"击败远古织影者","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8121503,311519]},{"boss":"远古织影者","boss_prefab":null,"item":"暗影心房","item_prefab":"SHADOWHEART","trigger":"通常不返还；拔出远古钥匙使其散架死亡时例外","quantity":null,"probability":null,"rule":"条件返还","source_string_ids":[8140401]},{"boss":"高级暗影棋子首领","boss_prefab":null,"item":"暗影心房","item_prefab":"SHADOWHEART","trigger":"击败高级暗影棋子首领","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8140401]},{"boss":"帝王蟹","boss_prefab":"CRABKING","item":"藤壶","item_prefab":"BARNACLE","trigger":"击败帝王蟹时有几率掉落","quantity":null,"probability":null,"rule":"有几率；未给比例","source_string_ids":[8121068]},{"boss":"帝王蟹","boss_prefab":null,"item":"未激活的天体贡品","item_prefab":null,"trigger":"镶嵌「珍珠的珍珠」后击败；用夹夹绞盘捞取","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[750611,252246]},{"boss":"帝王蟹","boss_prefab":null,"item":"开裂的珍珠","item_prefab":null,"trigger":"镶嵌「珍珠的珍珠」后击败，作为原珍珠的返还","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[750771,8120966]},{"boss":"帝王蟹","boss_prefab":null,"item":"刺耳三叉戟配方","item_prefab":null,"trigger":"击败帝王蟹才能解锁配方；不是三叉戟实物掉落","quantity":null,"probability":null,"rule":"配方解锁","source_string_ids":[8120968]},{"boss":"邪天翁","boss_prefab":"MALBATROSS","item":"邪天翁羽毛","item_prefab":"MALBATROSS_FEATHER","trigger":"每次受击有几率掉；不同于击杀奖励","quantity":null,"probability":null,"rule":"每次受击；比例未给","source_string_ids":[8120942]},{"boss":"邪天翁","boss_prefab":null,"item":"邪天翁喙","item_prefab":"MALBATROSS_BEAK","trigger":"击败邪天翁","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8120944]},{"boss":"天体英雄","boss_prefab":null,"item":"月亮碎片","item_prefab":"MOONGLASS","trigger":"文本列为击败可得；另条图鉴明确最终战利品要击败全部三种形态","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[8121027,609832]},{"boss":"成年年兽","boss_prefab":null,"item":"年兽蛋","item_prefab":null,"trigger":"击败成年年兽；活动、地图和线上有效期未核实","quantity":null,"probability":null,"rule":"文案确认来源；概率未给","source_string_ids":[70060111]}],"resistances":[{"boss":"龙蝇","kind":"火焰伤害","result":"明确免疫火焰伤害；其他火元素伤害类型未给倍率","scope":"图鉴文案；难度未标","damage_multiplier":null,"resistance_percent":null,"source_string_ids":[8140097]},{"boss":"龙蝇","kind":"燃烧状态","result":"免疫被点燃，火焰吹箭无法点燃它","scope":"图鉴文案；难度未标","damage_multiplier":null,"resistance_percent":null,"source_string_ids":[8140278]},{"boss":"龙蝇","kind":"冰冻控制","result":"冰冻可结束暴怒，噩梦关任务确有冰冻目标。需要几次命中、冰伤倍率均未给","scope":"图鉴文案；难度未标","damage_multiplier":null,"resistance_percent":null,"source_string_ids":[702501,722851]},{"boss":"蜘蛛女王","kind":"植物元素弱点","result":"物品说明明确指出怕植物元素伤害，额外伤害倍率未知","scope":"图鉴文案；难度未标","damage_multiplier":null,"resistance_percent":null,"source_string_ids":[8121201]},{"boss":"熊獾","kind":"燃烧状态","result":"可被点燃并陷入恐慌；不能由此推出火伤倍率","scope":"图鉴文案；难度未标","damage_multiplier":null,"resistance_percent":null,"source_string_ids":[8140278]},{"boss":"熊獾","kind":"冰冻控制","result":"普通狩猎场「饥饿熊獾」有冰冻目标，未给抗性阈值","scope":"普通狩猎场：饥饿熊獾","damage_multiplier":null,"resistance_percent":null,"source_string_ids":[703351]},{"boss":"远古织影者","kind":"阶段性全伤害免疫","result":"加强版教战描述：HP 低于 50% 时，6 个手提供免伤护盾；清完它们可破盾。不是常驻减伤","scope":"狩猎场加强版教战文字；难度映射未核实","damage_multiplier":null,"resistance_percent":null,"source_string_ids":[311270,311297]},{"boss":"驼鹿鹅幼崽","kind":"闪电伤害","result":"明确免疫闪电伤害。只属于幼崽，不套给成年驼鹿鹅","scope":"幼崽","damage_multiplier":null,"resistance_percent":null,"source_string_ids":[8140094]},{"boss":"红宝石鹿","kind":"火焰伤害","result":"克劳斯随从，明确免疫火焰伤害；不套给克劳斯","scope":"克劳斯随从","damage_multiplier":null,"resistance_percent":null,"source_string_ids":[8140090]},{"boss":"蓝宝石鹿","kind":"冰冻状态","result":"克劳斯随从，明确免疫冰冻效果；未说明免疫冰元素伤害","scope":"克劳斯随从","damage_multiplier":null,"resistance_percent":null,"source_string_ids":[8140090]}],"unresolved":{"dropped_item_probabilities":"未验证；文案的“有概率”未被当作百分比。","per_difficulty_resistance_values":"未验证；公开包的配置表是尚未读出的二进制载荷，不能默认 0，也不能把 Boss 攻击属性当成抗性。","configuration_candidates":{"assets/excelconfigdata/config.ab":["reslootlistimp","resevent_bossdroplistimp","restranscriptlistimp","resdungeonboss_appearlistimp","resprefab_componentlistimp","resattributelistimp"]},"client_fields_seen":{"loot":["SetLoot","RandomLoot","ChanceLoot"],"dungeon_display":["FirstLootAppear","RewardAppearNum","RewardAppearSection","RewardAppearProb","RewardAppearUn","BossInfo","BossWeak","BossStrong","BossAttack"]},"scope":"只列有包内文案证据的首领、变体和关联随从，不保证覆盖全部掉落池、全难度或线上热更新。"}}</script>
+<script>
+(()=>{"use strict";
+const data=JSON.parse(document.getElementById("wiki-data").textContent);
+const groups=[
+ ["常见首领",[
+ ["dragonfly","龙蝇","苍蝇 龙蝇 boss dragonfly 火蝇"],["deerclops","独眼巨鹿","巨鹿 冬季boss 冬boss deerclops"],["bearger","熊獾","狂暴熊獾 大毛团 熊大 秋季boss bearger"],["moose","驼鹿鹅","鹿角鹅 大鹅 春季boss moose"],["antlion","蚁狮","夏季boss antlion"],["spiderqueen","蜘蛛女王","蜘蛛后 蛛后 spiderqueen"],["beequeen","蜂后","蜂王 蜜蜂女王 蜂女王 beequeen"]]],
+ ["进阶与海上",[
+ ["toadstool","毒菌蟾蜍","毒蟾蜍 大蟾蜍 toadstool"],["toadstool-dark","悲惨的毒菌蟾蜍","悲伤的毒菌蟾蜍 变体 悲惨暗蟾蜍"],["klaus","克劳斯","克劳德 冬季首领 klaussack klaus 圣诞boss"],["minotaur","远古守护者","远古牛头人 minotaur"],["stalker","远古织影者","织影者 stalker atrium"],["shadowchess","高级暗影棋子首领","暗影棋子 暗影三基佬 shadow chess"],["crabking","帝王蟹","蟹王 crabking"],["malbatross","邪天翁","海鸟 malbatross"],["celestial","天体英雄","天体 月亮boss alterguardian celestial"],["nian","成年年兽","年兽 nian"]]],
+ ["关联随从",[
+ ["moose-child","驼鹿鹅幼崽","小鹅 鹅崽 小驼鹿鹅"],["fire-deer","红宝石鹿","红鹿 火鹿 克劳斯随从"],["ice-deer","蓝宝石鹿","蓝鹿 冰鹿 克劳斯随从"]]]
+];
+const entities=groups.flatMap(([group,rows])=>rows.map(([id,name,aka])=>({id,name,aka,group,
+  drops:data.drops.filter(r=>r.boss===name),res:data.resistances.filter(r=>r.boss===name)})))
+  .filter(e=>e.drops.length+e.res.length);
+let state={mode:"all",boss:"",q:""};
+const $=id=>document.getElementById(id);const input=$("search"),cardBox=$("cards"),select=$("boss-select");
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+const norm=s=>String(s??"").normalize("NFKC").toLowerCase().trim();
+const readable=(v)=>Object.values(v).filter(x=>typeof x==="string"||typeof x==="number").join(" ");
+function params(){try{return new URL(location.href).searchParams;}catch{return new URLSearchParams();}}
+function read(){const q=params();const modes=["all","drops","res"];state={mode:modes.includes(q.get("mode"))?q.get("mode"):"all",
+  boss:entities.some(e=>e.id===q.get("boss"))?q.get("boss"):"",q:(q.get("q")??"").slice(0,120)};}
+function asUrl(which=state){const url=new URL(location.href);url.hash="";
+  for(const k of ["mode","boss","q"])url.searchParams.delete(k);
+  if(which.mode!=="all")url.searchParams.set("mode",which.mode);
+  if(which.boss)url.searchParams.set("boss",which.boss);
+  if(which.q.trim())url.searchParams.set("q",which.q.trim());return url;}
+function save(){try{history.replaceState(null,"",asUrl());}catch{}}
+function setBoss(id){state.boss=state.boss===id?"":id;state.q="";state.mode="all";input.value="";render();save();}
+function nestedEntry(v,kind){
+ const row=el("li","entry");const title=el("div","entry-title",kind==="drops"?v.item:v.kind);
+ const badge=kind==="drops"?(v.quantity!==null?"分阶段数量":v.rule.startsWith("文案")?"来源明确":v.rule.split("；")[0]):
+   v.kind.includes("状态")||v.kind.includes("控制")?"控制状态":v.kind.includes("弱点")?"元素弱点":"伤害机制";
+ title.append(el("span","badge "+(kind==="drops"?"loot":"res"),badge));row.append(title);
+ row.append(el("p","",kind==="drops"?v.trigger:v.result));
+ const detail=el("details");detail.append(el("summary","","核对来源"));
+ detail.append(el("p","","包内中文文案 ID："+v.source_string_ids.join("、")));
+ if(kind==="res")detail.append(el("p","","范围："+v.scope+"；数值倍率未核实。"));
+ if(kind==="drops"){
+  const p="精确掉率：未核实。"+(v.quantity!==null?"仅此触发的数量："+v.quantity+"。":"");
+  detail.append(el("p","",p));
+  if(v.item_prefab)detail.append(el("p","","物品键："+v.item_prefab));
+ }
+ row.append(detail);return row;
+}
+function card(e,ds,rs){
+ const art=el("article","card");art.id="boss-"+e.id;
+ const head=el("header","card-head");head.append(el("span","seal",e.name.slice(0,1)));
+ const title=el("div","card-title");title.append(el("h2","",e.name));
+ const types=[]; if(e.drops.length)types.push(e.drops.length+" 条掉落/奖励"); if(e.res.length)types.push(e.res.length+" 条抗性/控制");
+ title.append(el("p","",e.group+(types.length?" · "+types.join(" · "):"")));
+ head.append(title);const link=el("button","card-link","复制直达链接");link.type="button";
+ link.addEventListener("click",async()=>{
+  const value=asUrl({boss:e.id,q:"",mode:"all"}).href;
+  try{await navigator.clipboard.writeText(value);$("feedback").textContent="已复制「"+e.name+"」的直达链接。";}
+  catch{const tmp=el("textarea");tmp.value=value;tmp.setAttribute("aria-label","直达链接");$("feedback").replaceChildren(tmp);tmp.select();}
+ });head.append(link);art.append(head);
+ const body=el("div","card-body"+(state.mode==="all"?"":" single"));
+ for(const [k,name,list] of [["drops","掉落与奖励",ds],["res","抗性与弱点",rs]]){
+  if(state.mode!=="all"&&state.mode!==k)continue;
+  const section=el("section","card-section");
+  const h=el("h3","",name); if(list.length)h.append(el("small","",String(list.length)));section.append(h);
+  if(list.length){const ul=el("ul","entries");list.forEach(v=>ul.append(nestedEntry(v,k)));section.append(ul);}
+  else section.append(el("p","unconfirmed",state.q?"没有匹配此搜索的记录。":k==="drops"?"本次未核实可用掉落。":"未核实抗性或弱点，不视为 0。"));
+  body.append(section);
+ }
+ art.append(body);return art;
+}
+const nav=$("jump"),allBtn=el("button","","全部记录");allBtn.type="button";allBtn.dataset.boss="";allBtn.addEventListener("click",reset);nav.append(allBtn);
+const opt=el("option","","全部首领");opt.value="";select.append(opt);
+for(const [g] of groups){
+ nav.append(el("h3","",g));const og=el("optgroup");og.label=g;
+ for(const e of entities.filter(e=>e.group===g)){
+  const b=el("button","",e.name);b.type="button";b.dataset.boss=e.id;b.append(el("small","",String(e.drops.length+e.res.length)));
+  b.addEventListener("click",()=>setBoss(e.id));nav.append(b);
+  const o=el("option","",e.name);o.value=e.id;og.append(o);
+ }
+ select.append(og);
+}
+for(const id of ["dragonfly","beequeen","stalker","crabking"]){
+ const e=entities.find(e=>e.id===id); if(!e)continue;
+ const chip=el("button","",e.name);chip.type="button";chip.addEventListener("click",()=>setBoss(id));$("quick").append(chip);
+}
+const facts=$("coverage");
+for(const [n,label] of [[data.drops.length,"条掉落或奖励"],[data.resistances.length,"条抗性／控制"],["1.30.1.393","包内版本"]]){
+ const node=el("span");node.append(el("b","",String(n)),document.createTextNode(" "+label));facts.append(node);
+}
+function reset(){state={boss:"",mode:"all",q:""};input.value="";render();save();}
+function render(){
+ const tokens=norm(state.q).split(/\s+/).filter(Boolean);const output=[];
+ let dCount=0,rCount=0;
+ for(const e of entities){
+  if(state.boss&&e.id!==state.boss)continue;
+  const common=norm([e.name,e.aka,e.id,e.group].join(" "));
+  const every=v=>tokens.every(t=>(common+" "+norm(readable(v))).includes(t));
+  const ds=state.mode==="res"?[]:e.drops.filter(every), rs=state.mode==="drops"?[]:e.res.filter(every);
+  if(!ds.length&&!rs.length)continue;
+  dCount+=ds.length;rCount+=rs.length;output.push(card(e,ds,rs));
+ }
+ cardBox.replaceChildren(...output);
+ $("counts").textContent=output.length+" 个条目 · "+dCount+" 条掉落 / "+rCount+" 条抗性";
+ $("empty").hidden=!!output.length;$("clear").hidden=!input.value;
+ select.value=state.boss;
+ for(const b of nav.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.boss===state.boss));
+ for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode));
+}
+read();input.value=state.q;
+input.addEventListener("input",()=>{state.q=input.value.slice(0,120);if(state.boss)state.boss="";$("feedback").textContent="";render();save();});
+$("clear").addEventListener("click",()=>{input.value="";state.q="";render();save();input.focus();});
+$("reset").addEventListener("click",reset);
+select.addEventListener("change",()=>setBoss(select.value));
+for(const b of document.querySelectorAll("[data-mode]"))b.addEventListener("click",()=>{state.mode=b.dataset.mode;render();save();});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)){e.preventDefault();input.focus();}if(e.key==="Escape"&&document.activeElement===input&&input.value){input.value="";state.q="";render();save();}});
+window.addEventListener("popstate",()=>{read();input.value=state.q;render();});
+$("download").addEventListener("click",()=>{const href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=el("a");a.href=href;a.download="饥困荒野-Boss-1.30.1.393.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),5000);});
+document.querySelector(".caveat a").addEventListener("click",()=>$("source").open=true);
+render();
+})();
+</script>
+</body>
+</html>
